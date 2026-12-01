@@ -41,6 +41,8 @@ const TITLE_FONT_SIZE = 126.72; // == 8.8vw at the 1440 reference width
 const AUTO_ADVANCE_MS = 10000;
 const FONT_DISPLAY = "'Vesper Nocturne', serif";
 const FONT_NAV = "'Creato Display', 'DM Sans', sans-serif";
+// creme do layout de Natal — título, contorno e tagline
+const TEXT_COLOR = "#f8eedc";
 
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 const mod = (n: number, m: number) => ((n % m) + m) % m;
@@ -358,15 +360,15 @@ export default function Produtos() {
               animate={{ opacity: ready ? 1 : 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.35 }}
-              className="pointer-events-none absolute leading-none font-normal whitespace-nowrap text-white/90"
-              style={{ fontSize: titleFontSize, fontFamily: FONT_DISPLAY }}
+              className="pointer-events-none absolute leading-none font-normal whitespace-nowrap"
+              style={{ fontSize: titleFontSize, fontFamily: FONT_DISPLAY, color: TEXT_COLOR }}
             >
               {flavorText.name}
             </motion.p>
           </AnimatePresence>
         </div>
 
-        {/* season label (e.g. "DIA DAS BRUXAS") — upper-left, above the product */}
+        {/* season label (e.g. "ESPECIAL DE NATAL") — upper-left, above the product */}
         <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 6 }}>
           <AnimatePresence mode="wait">
             {flavor.seasonLabel && (
@@ -376,8 +378,9 @@ export default function Produtos() {
                 animate={{ opacity: ready ? 1 : 0 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.35 }}
-                className="absolute font-medium text-[#e29647]"
+                className="absolute font-medium"
                 style={{
+                  color: flavor.dotActive,
                   left: canvasWidth * (isMobile ? 0.08 : 0.104),
                   top: canvasHeight * (isMobile ? 0.17 : 0.25),
                   fontSize: isMobile ? 18 : 13,
@@ -400,8 +403,9 @@ export default function Produtos() {
               animate={{ opacity: ready ? 1 : 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.35 }}
-              className="pointer-events-none absolute font-medium whitespace-pre-line text-white"
+              className="pointer-events-none absolute font-medium whitespace-pre-line"
               style={{
+                color: TEXT_COLOR,
                 left: canvasWidth * 0.08,
                 bottom: canvasHeight * (isMobile ? 0.14 : 0.18),
                 fontSize: isMobile ? 26 : 20,
@@ -456,7 +460,7 @@ export default function Produtos() {
                 fontSize: titleFontSize,
                 fontFamily: FONT_DISPLAY,
                 color: "transparent",
-                WebkitTextStroke: "1.5px rgba(255,255,255,0.95)",
+                WebkitTextStroke: `1.5px ${TEXT_COLOR}`,
               }}
             >
               {flavorText.name}
