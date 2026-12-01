@@ -55,7 +55,10 @@ function tagline(linhas: readonly string[]): string {
     .join(" ")
     .toLowerCase()
     .replace(/(^|[.!?]\s+)(\p{L})/gu, (_, sep, c) => sep + c.toUpperCase())
-    .replace(/\bhalloween\b/g, "Halloween");
+    .replace(/\bhalloween\b/g, "Halloween")
+    .replace(/\bnatal\b/g, "Natal")
+    .replace(/\bnavidad\b/g, "Navidad")
+    .replace(/\bchristmas\b/g, "Christmas");
 }
 
 // ---------------------------------------------------------------- helpers

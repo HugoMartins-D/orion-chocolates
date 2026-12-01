@@ -73,7 +73,7 @@ const pt = {
       {
         question: "Quais sabores de chocolate vocês oferecem?",
         answer:
-          "Neste momento, a página de Produtos destaca a nossa linha de Halloween: Fantasma, Abóbora e Trick or Treat. Também produzimos bombons, tabletes, trufas e outros chocolates finos. Fale com a gente para conhecer tudo o que está disponível nas lojas.",
+          "Neste momento, a página de Produtos destaca o nosso Especial de Natal: Sino Dourado, Bota de Natal e Papai Noel. Também produzimos bombons, tabletes, trufas e outros chocolates finos. Fale com a gente para conhecer tudo o que está disponível nas lojas.",
       },
       {
         question: "Vocês vendem para revenda ou em grande quantidade?",
@@ -182,9 +182,9 @@ const pt = {
     ],
   },
   produtosFlavors: {
-    "halloween-fantasma": { name: "FANTASMA", tagline: ["UM SUSTO DE SABOR.", "CHOCOLATE QUE ENCANTA."] as [string, string] },
-    "halloween-abobora": { name: "ABÓBORA", tagline: ["DOÇURAS OU TRAVESSURAS?", "ESCOLHA A DOÇURA."] as [string, string] },
-    "halloween-trick-or-treat": { name: "TRICK OR TREAT", tagline: ["O LADO DOCE DO HALLOWEEN.", ""] as [string, string] },
+    "natal-sino-dourado": { name: "SINO DOURADO", tagline: ["UM PRESENTE QUE BRILHA.", "CHOCOLATE QUE ENCANTA."] as [string, string] },
+    "natal-bota": { name: "BOTA DE NATAL", tagline: ["UMA BOTA CHEIA DE SURPRESAS.", "CHOCOLATE PARA COMPARTILHAR."] as [string, string] },
+    "natal-papai-noel": { name: "PAPAI NOEL", tagline: ["UM CLÁSSICO DO NATAL.", "CHOCOLATE PARA PRESENTEAR."] as [string, string] },
   },
 };
 
@@ -255,7 +255,7 @@ const en: typeof pt = {
       {
         question: "What chocolate flavors do you offer?",
         answer:
-          "Right now, our Products page features our Halloween line: Fantasma (ghost), Abóbora (pumpkin) and Trick or Treat. We also make bonbons, bars, truffles and other fine chocolates. Get in touch to see everything available in our stores.",
+          "Right now, our Products page features our Christmas Special: Golden Bell, Christmas Stocking and Santa Claus. We also make bonbons, bars, truffles and other fine chocolates. Get in touch to see everything available in our stores.",
       },
       {
         question: "Do you sell for resale or in bulk?",
@@ -364,9 +364,9 @@ const en: typeof pt = {
     ],
   },
   produtosFlavors: {
-    "halloween-fantasma": { name: "FANTASMA", tagline: ["A SHOCKING FLAVOR.", "CHOCOLATE THAT ENCHANTS."] },
-    "halloween-abobora": { name: "ABÓBORA", tagline: ["TRICKS OR TREATS?", "CHOOSE YOUR SWEETNESS."] },
-    "halloween-trick-or-treat": { name: "TRICK OR TREAT", tagline: ["THE SWEET SIDE OF HALLOWEEN.", ""] },
+    "natal-sino-dourado": { name: "GOLDEN BELL", tagline: ["A GIFT THAT SHINES.", "CHOCOLATE THAT ENCHANTS."] },
+    "natal-bota": { name: "CHRISTMAS STOCKING", tagline: ["A STOCKING FULL OF SURPRISES.", "CHOCOLATE TO SHARE."] },
+    "natal-papai-noel": { name: "SANTA CLAUS", tagline: ["A CHRISTMAS CLASSIC.", "CHOCOLATE TO GIVE."] },
   },
 };
 
@@ -437,7 +437,7 @@ const es: typeof pt = {
       {
         question: "¿Qué sabores de chocolate ofrecen?",
         answer:
-          "En este momento, la página de Productos destaca nuestra línea de Halloween: Fantasma, Abóbora (calabaza) y Trick or Treat. También elaboramos bombones, tabletas, trufas y otros chocolates finos. Contáctanos para conocer todo lo disponible en nuestras tiendas.",
+          "En este momento, la página de Productos destaca nuestro Especial de Navidad: Campana Dorada, Bota de Navidad y Papá Noel. También elaboramos bombones, tabletas, trufas y otros chocolates finos. Contáctanos para conocer todo lo disponible en nuestras tiendas.",
       },
       {
         question: "¿Venden para reventa o en grandes cantidades?",
@@ -546,9 +546,9 @@ const es: typeof pt = {
     ],
   },
   produtosFlavors: {
-    "halloween-fantasma": { name: "FANTASMA", tagline: ["UN SUSTO DE SABOR.", "CHOCOLATE QUE ENCANTA."] },
-    "halloween-abobora": { name: "ABÓBORA", tagline: ["¿DULCES O TRUCOS?", "ELIGE LA DULZURA."] },
-    "halloween-trick-or-treat": { name: "TRICK OR TREAT", tagline: ["EL LADO DULCE DEL HALLOWEEN.", ""] },
+    "natal-sino-dourado": { name: "CAMPANA DORADA", tagline: ["UN REGALO QUE BRILLA.", "CHOCOLATE QUE ENCANTA."] },
+    "natal-bota": { name: "BOTA DE NAVIDAD", tagline: ["UNA BOTA LLENA DE SORPRESAS.", "CHOCOLATE PARA COMPARTIR."] },
+    "natal-papai-noel": { name: "PAPÁ NOEL", tagline: ["UN CLÁSICO DE LA NAVIDAD.", "CHOCOLATE PARA REGALAR."] },
   },
 };
 
