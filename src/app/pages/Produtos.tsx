@@ -38,6 +38,14 @@ const EDGE_FADE = 24;
 const SWIPE_DISTANCE = 260; // px of drag needed to fully preview one neighboring flavor (real screen px, unaffected by canvas scale)
 const SWIPE_COMMIT = 90; // px of drag needed to commit to the neighbor on release
 const TITLE_FONT_SIZE = 126.72; // == 8.8vw at the 1440 reference width
+// largura média de uma letra maiúscula da Vesper Nocturne, em em (medida no
+// site: "SINO DOURADO" a 120px ocupa ~1015px) — usada para encolher o título
+// até caber na largura do quadro, em vez de cortar as pontas
+const TITLE_CHAR_EM = 0.72;
+const TITLE_MAX_WIDTH = 0.9; // fração da largura do quadro
+// no desktop o produto ocupa no máximo esta fração da altura visível, para não
+// encostar no medalhão da navbar nem ser cortado embaixo em telas baixas
+const DESKTOP_PRODUCT_MAX_H = 0.6;
 const AUTO_ADVANCE_MS = 10000;
 const FONT_DISPLAY = "'Vesper Nocturne', serif";
 const FONT_NAV = "'Creato Display', 'DM Sans', sans-serif";
@@ -55,10 +63,13 @@ export default function Produtos() {
   const flavorText = t.produtosFlavors[flavor.id as keyof typeof t.produtosFlavors];
   const isMobile = useIsMobile();
   const canvasWidth = isMobile ? MOBILE_CANVAS_WIDTH : CANVAS_WIDTH;
-  const titleFontSize = isMobile ? MOBILE_TITLE_FONT_SIZE : TITLE_FONT_SIZE;
-  const productScale = isMobile ? MOBILE_PRODUCT_SCALE : 1;
-  const productW = (flavor.productW ?? PRODUCT_W) * productScale;
-  const productH = (flavor.productH ?? PRODUCT_H) * productScale;
+  // mesmo tamanho para todos os títulos: calculado pelo nome mais longo do
+  // idioma atual, para nenhum deles ser cortado nas laterais
+  const longestName = Math.max(...Object.values(t.produtosFlavors).map((f) => f.name.length));
+  const titleFontSize = Math.min(
+    isMobile ? MOBILE_TITLE_FONT_SIZE : TITLE_FONT_SIZE,
+    (canvasWidth * TITLE_MAX_WIDTH) / (longestName * TITLE_CHAR_EM),
+  );
 
   // Scale the 1440-wide canvas to fill the viewport, same technique as the
   // main site. canvasHeight is derived from the live viewport aspect ratio
@@ -80,6 +91,12 @@ export default function Produtos() {
   }, [canvasWidth]);
 
   const blobSize = Math.min(canvasWidth, canvasHeight) * 0.7;
+
+  const baseW = (flavor.productW ?? PRODUCT_W) * (isMobile ? MOBILE_PRODUCT_SCALE : 1);
+  const baseH = (flavor.productH ?? PRODUCT_H) * (isMobile ? MOBILE_PRODUCT_SCALE : 1);
+  const fit = isMobile ? 1 : Math.min(1, (canvasHeight * DESKTOP_PRODUCT_MAX_H) / baseH);
+  const productW = baseW * fit;
+  const productH = baseH * fit;
 
   // ---- continuous "flavor progress" driving canvas + background + title ----
   const progress = useMotionValue(0);
@@ -350,8 +367,8 @@ export default function Produtos() {
 
         {/* giant flavor title — locked in place, cross-fades between flavors
             instead of sliding (only the product bar animates laterally).
-            Same fixed size for every flavor — long names simply run past the
-            edges (whitespace-nowrap), same as the original Figma exports. */}
+            Same size for every flavor, shrunk to fit the longest name of the
+            current language so no title gets clipped at the edges. */}
         <div className="absolute inset-y-0 left-0 flex h-full w-full items-center justify-center" style={{ zIndex: 4 }}>
           <AnimatePresence mode="wait">
             <motion.p
